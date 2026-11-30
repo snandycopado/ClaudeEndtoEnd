@@ -36,6 +36,21 @@
                   {labels.inactiveBanner}
                 </div>
               </template>
+              <template lwc:if={aiTag}>
+                <span class={aiTag.className} data-id="ai-tag">
+                  <template lwc:if={aiTag.isAi}>
+                    <lightning-icon
+                      icon-name="utility:einstein"
+                      size="x-small"
+                      variant="inverse"
+                      alternative-text=""
+                      aria-hidden="true"
+                      class="slds-m-right_xx-small"
+                    ></lightning-icon>
+                  </template>
+                  {aiTag.label}
+                </span>
+              </template>
               <template lwc:if={hasImages}>
                 <img
                   class="product-image"

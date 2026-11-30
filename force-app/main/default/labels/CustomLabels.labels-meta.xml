@@ -1,6 +1,14 @@
 <?xml version="1.0" encoding="UTF-8" ?>
 <CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
     <labels>
+        <fullName>Product_AI_Tag</fullName>
+        <categories>Product_Catalog</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Product tag: AI product</shortDescription>
+        <value>AI Enabled</value>
+    </labels>
+    <labels>
         <fullName>Product_Inactive_Assistive</fullName>
         <categories>Product_Catalog</categories>
         <language>en_US</language>
@@ -15,5 +23,13 @@
         <protected>false</protected>
         <shortDescription>Product inactive ribbon</shortDescription>
         <value>INACTIVE</value>
+    </labels>
+    <labels>
+        <fullName>Product_Traditional_Tag</fullName>
+        <categories>Product_Catalog</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Product tag: traditional product</shortDescription>
+        <value>Traditional Product</value>
     </labels>
 </CustomLabels>

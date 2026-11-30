@@ -17,6 +17,9 @@ import IMAGE_FIELD from "@salesforce/schema/Product2.Product_Image_Version_Id__c
 import IS_ACTIVE_FIELD from "@salesforce/schema/Product2.IsActive";
 import INACTIVE_BANNER_LABEL from "@salesforce/label/c.Product_Inactive_Banner";
 import INACTIVE_ASSISTIVE_LABEL from "@salesforce/label/c.Product_Inactive_Assistive";
+import AI_PRODUCT_FIELD from "@salesforce/schema/Product2.AI_Product__c";
+import AI_TAG_LABEL from "@salesforce/label/c.Product_AI_Tag";
+import TRADITIONAL_TAG_LABEL from "@salesforce/label/c.Product_Traditional_Tag";
 
 const EMPTY_VALUE = "—";
 // KAN-10: labelled rows under the price, in this order.
@@ -38,6 +41,7 @@ function reduceError(error) {
  * KAN-9 / KAN-10 / KAN-11: top section of the Product record page. Image gallery on the left; name, standard price,
  * Product Code, Product Family and description on the right. Refreshes the gallery when Product_Image_Version_Id__c changes (a new upload).
  * KAN-11: inactive products (IsActive = false) get an "INACTIVE" ribbon over the image frame and a greyed-out image.
+ * KAN-12: an "AI Enabled" / "Traditional Product" tag (AI_Product__c) in the top-right corner of the image frame.
  */
 export default class ProductImageHero extends NavigationMixin(
   LightningElement
@@ -84,7 +88,8 @@ export default class ProductImageHero extends NavigationMixin(
       FAMILY_FIELD,
       DESCRIPTION_FIELD,
       IMAGE_FIELD,
-      IS_ACTIVE_FIELD
+      IS_ACTIVE_FIELD,
+      AI_PRODUCT_FIELD
     ]
   })
   wiredProduct({ data, error }) {
@@ -152,8 +157,31 @@ export default class ProductImageHero extends NavigationMixin(
 
   labels = {
     inactiveBanner: INACTIVE_BANNER_LABEL,
-    inactiveAssistive: INACTIVE_ASSISTIVE_LABEL
+    inactiveAssistive: INACTIVE_ASSISTIVE_LABEL,
+    aiTag: AI_TAG_LABEL,
+    traditionalTag: TRADITIONAL_TAG_LABEL
   };
+
+  /**
+   * KAN-12: "AI Enabled" or "Traditional Product" tag in the top-right corner of the image frame.
+   * null when the user cannot read AI_Product__c (optional field missing from the record): no tag, no error.
+   */
+  get aiTag() {
+    if (
+      !this.product ||
+      this.product.fields[AI_PRODUCT_FIELD.fieldApiName] === undefined
+    ) {
+      return null;
+    }
+    const isAi = getFieldValue(this.product, AI_PRODUCT_FIELD) === true;
+    return {
+      isAi,
+      label: isAi ? this.labels.aiTag : this.labels.traditionalTag,
+      className: isAi
+        ? "product-tag product-tag_ai"
+        : "product-tag product-tag_traditional"
+    };
+  }
 
   /**
    * KAN-11: true only when IsActive is exactly false. A user who cannot read IsActive gets no value
