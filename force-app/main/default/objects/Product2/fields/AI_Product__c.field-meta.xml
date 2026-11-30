@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AI_Product__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description
+  >KAN-12: marks an AI product. The productImageHero LWC shows the "AI Enabled" tag when checked and the "Traditional Product" tag when unchecked.</description>
+    <inlineHelpText
+  >Check if this product is AI-enabled. Controls the AI Enabled / Traditional Product tag on the product image.</inlineHelpText>
+    <label>AI Product</label>
+    <trackHistory>false</trackHistory>
+    <type>Checkbox</type>
+</CustomField>

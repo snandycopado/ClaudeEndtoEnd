@@ -25,19 +25,24 @@ Product record page with product images (KAN-9). Not the Product _integration_ (
   KAN-11: optional `IsActive` → when exactly `false` the image frame gets `image-frame_inactive` (greyscale, 55% opacity) and a
   red diagonal ribbon (label `Product_Inactive_Banner`, also over the placeholder); an always-rendered `role="status"`
   span announces `Product_Inactive_Assistive`. IsActive not readable → no ribbon, no error. LDS refreshes it after Edit/Save.
+  KAN-12: optional `AI_Product__c` → pill tag in the top-right of the image frame (`data-id="ai-tag"`): true = "AI Enabled"
+  (`product-tag_ai`, brand blue, decorative `utility:einstein`), false = "Traditional Product" (`product-tag_traditional`, grey).
+  Field not readable → no tag, no error. Not greyed by the KAN-11 filter; coexists with the ribbon (top-left).
 - `productImageUploader`: `lightning-file-upload` (png/jpg/jpeg/gif/webp, multiple) links files to the Product, then
   `ProductImageController.setProductImage(productId, last file's documentId)` → `notifyRecordUpdateAvailable`.
 
 ## Key objects
 
 - `Product2.Product_Image_Version_Id__c` (Text 18): ContentVersion Id of the current image. Not on the layout.
+- `Product2.AI_Product__c` (Checkbox, default false, KAN-12): AI product flag. On `Product2-Product Layout` (Product
+  Information, right column, under Active), edited in place; the layout is in the repo since KAN-12.
 - Images are Salesforce Files (ContentDocumentLink to the Product). Never deleted by the feature.
 - `ProductImageService` (with sharing, USER_MODE): `getHero`, `setImage` (file must be linked to the product and be an
   image → else `ValidationException`; `update as user`). Price is skipped when the user can't read PricebookEntry.
 - Permission sets: **Product_Image_Manager** (uploaders: Product2 Read/Edit, field edit, Pricebook2 read, class, app,
   tab; assigned manually). **Onboarding_Manager** sees the page read-only (field read, Pricebook2 read, class).
-  Both grant read on Product2.ProductCode and Product2.Family (KAN-10) and Product2.IsActive (KAN-11).
-- Custom labels (`labels/CustomLabels.labels-meta.xml`, category Product_Catalog): Product_Inactive_Banner, Product_Inactive_Assistive.
+  Both grant read on Product2.ProductCode and Product2.Family (KAN-10) and Product2.IsActive (KAN-11). AI_Product__c (KAN-12): Product_Image_Manager read + edit, Onboarding_Manager read.
+- Custom labels (`labels/CustomLabels.labels-meta.xml`, category Product_Catalog): Product_Inactive_Banner, Product_Inactive_Assistive, Product_AI_Tag, Product_Traditional_Tag.
 
 ## Known limitations
 
@@ -47,4 +52,4 @@ Product record page with product images (KAN-9). Not the Product _integration_ (
 
 ## Tests
 
-`ProductImageControllerTest` (developer runs it). E2E (if chosen): `specs/product/product-image.e2e.js`, TC-14..17; `specs/product/product-detail-fields.e2e.js`, TC-18..20; KAN-11 proposed TC-21..24.
+`ProductImageControllerTest` (developer runs it). E2E (if chosen): `specs/product/product-image.e2e.js`, TC-14..17; `specs/product/product-detail-fields.e2e.js`, TC-18..20; `specs/product/product-inactive-banner.e2e.js`, TC-21..24; KAN-12 proposed TC-25..28.
