@@ -9,5 +9,5 @@
 | Jira            | https://suman-nandy.atlassian.net/browse/KAN-12                             |
 | Module          | product-catalog                                                             |
 | Branch          | feature/KAN-12-ai-product-tag                                               |
-| PR              | (story PR: see below)                                                       |
+| PR              | https://github.com/snandycopado/ClaudeEndtoEnd/pull/15                      |
 | Status          | Deployed                                                                    |
