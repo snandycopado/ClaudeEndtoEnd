@@ -5,6 +5,9 @@ description: Build or update the graphify knowledge graph of the whole Salesforc
 
 # Knowledge graph (graphify)
 
+Framework page (design, methodology, setup): [Knowledge Graph Framework (graphify)](https://suman-nandy.atlassian.net/wiki/pages/viewpage.action?pageId=3145730)
+in Confluence _Framework Document_ (page id in `.claude/confluence.json`).
+
 One command for the first build and every update:
 
 ```
