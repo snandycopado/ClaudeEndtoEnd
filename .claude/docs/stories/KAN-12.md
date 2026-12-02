@@ -10,4 +10,4 @@
 | Module          | product-catalog                                                             |
 | Branch          | feature/KAN-12-ai-product-tag                                               |
 | PR              | (story PR: see below)                                                       |
-| Status          | Deployed                                                                    |
+| Status          | Verified and merged                                                         |
