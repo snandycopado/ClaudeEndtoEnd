@@ -37,6 +37,27 @@
   pointer-events: none;
 }
 
+/* KAN-13: recently launched product — green diagonal ribbon bottom-right (top corners are taken). Image not greyed. */
+.recent-ribbon {
+  position: absolute;
+  /* Ribbon geometry: no SLDS hook matches the -3.5rem offset or the 14rem band width. */
+  bottom: var(--slds-g-spacing-5, 1.5rem);
+  right: -3.5rem;
+  z-index: 1;
+  width: 14rem;
+  padding: var(--slds-g-spacing-1, 0.25rem) 0;
+  transform: rotate(-45deg);
+  text-align: center;
+  text-transform: uppercase;
+  font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
+  font-weight: var(--slds-g-font-weight-bold, 700);
+  letter-spacing: 0.05em;
+  color: var(--slds-g-color-neutral-base-100, #ffffff);
+  background: var(--slds-g-color-success-base-50, #2e844a);
+  box-shadow: var(--slds-g-shadow-2, 0 2px 4px rgba(0, 0, 0, 0.2));
+  pointer-events: none;
+}
+
 .image-frame_inactive .product-image {
   filter: grayscale(100%);
   opacity: 0.55;

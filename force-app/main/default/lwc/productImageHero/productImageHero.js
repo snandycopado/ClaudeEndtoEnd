@@ -20,8 +20,13 @@ import INACTIVE_ASSISTIVE_LABEL from "@salesforce/label/c.Product_Inactive_Assis
 import AI_PRODUCT_FIELD from "@salesforce/schema/Product2.AI_Product__c";
 import AI_TAG_LABEL from "@salesforce/label/c.Product_AI_Tag";
 import TRADITIONAL_TAG_LABEL from "@salesforce/label/c.Product_Traditional_Tag";
+import CREATED_DATE_FIELD from "@salesforce/schema/Product2.CreatedDate";
+import RECENT_BANNER_LABEL from "@salesforce/label/c.Product_Recent_Banner";
+import RECENT_ASSISTIVE_LABEL from "@salesforce/label/c.Product_Recent_Assistive";
 
 const EMPTY_VALUE = "—";
+const DAY_MS = 24 * 60 * 60 * 1000;
+const DEFAULT_RECENT_DAYS = 30;
 // KAN-10: labelled rows under the price, in this order.
 const DETAIL_FIELDS = [
   { label: "Product Code", field: CODE_FIELD },
@@ -42,11 +47,15 @@ function reduceError(error) {
  * Product Code, Product Family and description on the right. Refreshes the gallery when Product_Image_Version_Id__c changes (a new upload).
  * KAN-11: inactive products (IsActive = false) get an "INACTIVE" ribbon over the image frame and a greyed-out image.
  * KAN-12: an "AI Enabled" / "Traditional Product" tag (AI_Product__c) in the top-right corner of the image frame.
+ * KAN-13: active products created within `recentDays` days get a green "RECENTLY LAUNCHED" ribbon (bottom-right).
  */
 export default class ProductImageHero extends NavigationMixin(
   LightningElement
 ) {
   @api recordId;
+
+  /** KAN-13: Recently Launched window in days, set in Lightning App Builder (default 30). */
+  @api recentDays = DEFAULT_RECENT_DAYS;
 
   /**
    * KAN-10: this page has no standard highlights panel (the hero replaces it), so the record Edit action lives here.
@@ -89,7 +98,8 @@ export default class ProductImageHero extends NavigationMixin(
       DESCRIPTION_FIELD,
       IMAGE_FIELD,
       IS_ACTIVE_FIELD,
-      AI_PRODUCT_FIELD
+      AI_PRODUCT_FIELD,
+      CREATED_DATE_FIELD
     ]
   })
   wiredProduct({ data, error }) {
@@ -159,8 +169,31 @@ export default class ProductImageHero extends NavigationMixin(
     inactiveBanner: INACTIVE_BANNER_LABEL,
     inactiveAssistive: INACTIVE_ASSISTIVE_LABEL,
     aiTag: AI_TAG_LABEL,
-    traditionalTag: TRADITIONAL_TAG_LABEL
+    traditionalTag: TRADITIONAL_TAG_LABEL,
+    recentBanner: RECENT_BANNER_LABEL,
+    recentAssistive: RECENT_ASSISTIVE_LABEL
   };
+
+  /** KAN-13: the App Builder value as a positive whole number of days; anything else falls back to 30. */
+  get recentWindowDays() {
+    const days = Number(this.recentDays);
+    return Number.isFinite(days) && days >= 1
+      ? Math.floor(days)
+      : DEFAULT_RECENT_DAYS;
+  }
+
+  /**
+   * KAN-13: true when the product is active and CreatedDate is within the window. Inactive wins (only the INACTIVE
+   * ribbon shows). CreatedDate missing from the record (optional field) or unparsable → no ribbon, no error.
+   */
+  get isRecentlyLaunched() {
+    if (!this.product || this.isInactive) return false;
+    const created = Date.parse(getFieldValue(this.product, CREATED_DATE_FIELD));
+    if (Number.isNaN(created)) return false;
+    const age = Date.now() - created;
+    // No lower bound: a browser clock behind the server must not hide a product created moments ago.
+    return age <= this.recentWindowDays * DAY_MS;
+  }
 
   /**
    * KAN-12: "AI Enabled" or "Traditional Product" tag in the top-right corner of the image frame.
@@ -193,8 +226,16 @@ export default class ProductImageHero extends NavigationMixin(
     );
   }
 
+  /** Text of the always-rendered status live region: Inactive (KAN-11) or Recently Launched (KAN-13). */
   get inactiveAssistiveText() {
-    return this.isInactive ? this.labels.inactiveAssistive : "";
+    if (this.isInactive) return this.labels.inactiveAssistive;
+    if (this.isRecentlyLaunched) {
+      return this.labels.recentAssistive.replace(
+        "{0}",
+        String(this.recentWindowDays)
+      );
+    }
+    return "";
   }
 
   get imageFrameClass() {

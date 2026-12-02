@@ -25,6 +25,23 @@
         <value>INACTIVE</value>
     </labels>
     <labels>
+        <fullName>Product_Recent_Assistive</fullName>
+        <categories>Product_Catalog</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription
+    >Product recently launched (screen reader)</shortDescription>
+        <value>This product was launched in the last {0} days.</value>
+    </labels>
+    <labels>
+        <fullName>Product_Recent_Banner</fullName>
+        <categories>Product_Catalog</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Product recently launched ribbon</shortDescription>
+        <value>Recently Launched</value>
+    </labels>
+    <labels>
         <fullName>Product_Traditional_Tag</fullName>
         <categories>Product_Catalog</categories>
         <language>en_US</language>

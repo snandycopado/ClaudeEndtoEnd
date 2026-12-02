@@ -36,6 +36,15 @@
                   {labels.inactiveBanner}
                 </div>
               </template>
+              <template lwc:if={isRecentlyLaunched}>
+                <div
+                  class="recent-ribbon"
+                  aria-hidden="true"
+                  data-id="recent-ribbon"
+                >
+                  {labels.recentBanner}
+                </div>
+              </template>
               <template lwc:if={aiTag}>
                 <span class={aiTag.className} data-id="ai-tag">
                   <template lwc:if={aiTag.isAi}>
