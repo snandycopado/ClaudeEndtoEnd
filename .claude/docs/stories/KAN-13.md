@@ -9,5 +9,5 @@
 | Jira            | https://suman-nandy.atlassian.net/browse/KAN-13                             |
 | Module          | product-catalog                                                             |
 | Branch          | feature/KAN-13-recently-launched-ribbon                                     |
-| PR              | —                                                                           |
+| PR              | https://github.com/snandycopado/ClaudeEndtoEnd/pull/16                      |
 | Status          | Deployed                                                                    |
