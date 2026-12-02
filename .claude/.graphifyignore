@@ -1,0 +1,5 @@
+# graphify: paths under .claude/ left out of the knowledge graph (gitignore syntax, anchored here).
+# Scaffolding templates use placeholder names (__Object__, componentName) that only add noise nodes.
+skills/*/templates/
+# The graph output itself.
+graphify-out/

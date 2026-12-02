@@ -44,6 +44,16 @@ alternatives rejected.>
 service flow, SOQL and access mode, LWC wire/imperative calls, error handling (AppLogger / ValidationException),
 layout and field-level changes. Code snippets only where they make a rule clear.>
 
+**Impact (knowledge graph)**: everything connected to what this story changes (`graphify affected` / `explain` /
+`path`), each row checked in the code. "None found" if the graph shows nothing beyond the components above.
+
+| Changed component      | Connected component           | Relation | Impact (Breaks / Update / OK) | Checked in code |
+| ---------------------- | ----------------------------- | -------- | ----------------------------- | --------------- |
+| e.g. Account.Region__c | Layout Account-Account Layout | displays | Update: add to layout         | Yes             |
+
+**Sources:** Confluence pages read: <module page, framework pages, related story pages> · Knowledge graph built at
+commit `<sha>` · Documentation drift found: <None / list, also in open questions>.
+
 **Tests:** not written or run by Claude. The developer reviews the code, runs the tests and adds any they need.
 Suggested test cases for the developer:
 
