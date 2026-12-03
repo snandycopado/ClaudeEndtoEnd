@@ -37,14 +37,17 @@
   pointer-events: none;
 }
 
-/* KAN-13: recently launched product — green diagonal ribbon bottom-right (top corners are taken). Image not greyed. */
+/* KAN-13: recently launched product — green diagonal ribbon. Image not greyed.
+   KAN-14: top-left, the same corner and angle as INACTIVE (the two never show together). Wider band set further in
+   so the longer text is not cut off by the corner. */
 .recent-ribbon {
   position: absolute;
-  /* Ribbon geometry: no SLDS hook matches the -3.5rem offset or the 14rem band width. */
-  bottom: var(--slds-g-spacing-5, 1.5rem);
-  right: -3.5rem;
+  /* Ribbon geometry: no SLDS hook matches the -4rem offset or the 15rem band width. -4rem centres the band on the
+     corner diagonal so neither end of the text is clipped. */
+  top: var(--slds-g-spacing-7, 2.5rem);
+  left: -4rem;
   z-index: 1;
-  width: 14rem;
+  width: 15rem;
   padding: var(--slds-g-spacing-1, 0.25rem) 0;
   transform: rotate(-45deg);
   text-align: center;

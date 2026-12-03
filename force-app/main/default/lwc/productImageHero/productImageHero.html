@@ -36,6 +36,7 @@
                   {labels.inactiveBanner}
                 </div>
               </template>
+              <!-- KAN-14: top-left, same corner as the INACTIVE ribbon; never rendered together (isRecentlyLaunched excludes inactive). -->
               <template lwc:if={isRecentlyLaunched}>
                 <div
                   class="recent-ribbon"
