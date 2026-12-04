@@ -9,5 +9,5 @@
 | Jira            | https://suman-nandy.atlassian.net/browse/KAN-15                             |
 | Module          | product-catalog                                                             |
 | Branch          | feature/KAN-15-discount-badge                                               |
-| PR              | —                                                                           |
-| Status          | Deployed to esm-dev (job 0Afbm00000r153xCAA)                                |
+| PR              | https://github.com/snandycopado/ClaudeEndtoEnd/pull/19                      |
+| Status          | Verified and merged (2026-12-04)                                            |
