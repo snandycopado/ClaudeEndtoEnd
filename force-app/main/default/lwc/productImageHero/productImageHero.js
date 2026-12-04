@@ -23,6 +23,9 @@ import TRADITIONAL_TAG_LABEL from "@salesforce/label/c.Product_Traditional_Tag";
 import CREATED_DATE_FIELD from "@salesforce/schema/Product2.CreatedDate";
 import RECENT_BANNER_LABEL from "@salesforce/label/c.Product_Recent_Banner";
 import RECENT_ASSISTIVE_LABEL from "@salesforce/label/c.Product_Recent_Assistive";
+import DISCOUNT_FIELD from "@salesforce/schema/Product2.Discount__c";
+import DISCOUNT_BADGE_LABEL from "@salesforce/label/c.Product_Discount_Badge";
+import DISCOUNT_ASSISTIVE_LABEL from "@salesforce/label/c.Product_Discount_Assistive";
 
 const EMPTY_VALUE = "—";
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -49,6 +52,7 @@ function reduceError(error) {
  * KAN-12: an "AI Enabled" / "Traditional Product" tag (AI_Product__c) in the top-right corner of the image frame.
  * KAN-13: active products created within `recentDays` days get a green "RECENTLY LAUNCHED" ribbon; KAN-14:
  *   top-left, the same corner as INACTIVE (never both).
+ * KAN-15: active products with Discount__c above 0 get a round "10% / OFF" badge in the top-left corner triangle.
  */
 export default class ProductImageHero extends NavigationMixin(
   LightningElement
@@ -100,7 +104,8 @@ export default class ProductImageHero extends NavigationMixin(
       IMAGE_FIELD,
       IS_ACTIVE_FIELD,
       AI_PRODUCT_FIELD,
-      CREATED_DATE_FIELD
+      CREATED_DATE_FIELD,
+      DISCOUNT_FIELD
     ]
   })
   wiredProduct({ data, error }) {
@@ -172,8 +177,34 @@ export default class ProductImageHero extends NavigationMixin(
     aiTag: AI_TAG_LABEL,
     traditionalTag: TRADITIONAL_TAG_LABEL,
     recentBanner: RECENT_BANNER_LABEL,
-    recentAssistive: RECENT_ASSISTIVE_LABEL
+    recentAssistive: RECENT_ASSISTIVE_LABEL,
+    discountBadge: DISCOUNT_BADGE_LABEL,
+    discountAssistive: DISCOUNT_ASSISTIVE_LABEL
   };
+
+  /**
+   * KAN-15: Discount__c as a whole number above 0, else null. Blank, 0, negative, or the field missing from the
+   * record (no field access; optional field) → null: no badge, no error.
+   */
+  get discountPercent() {
+    if (!this.product) return null;
+    const value = Number(getFieldValue(this.product, DISCOUNT_FIELD));
+    if (!Number.isFinite(value)) return null;
+    const rounded = Math.round(value);
+    return rounded > 0 ? rounded : null;
+  }
+
+  /** KAN-15: badge only for active products (an inactive product can't be sold). */
+  get showDiscount() {
+    return !this.isInactive && this.discountPercent !== null;
+  }
+
+  get discountAssistiveText() {
+    return this.labels.discountAssistive.replace(
+      "{0}",
+      String(this.discountPercent)
+    );
+  }
 
   /** KAN-13: the App Builder value as a positive whole number of days; anything else falls back to 30. */
   get recentWindowDays() {
@@ -227,16 +258,23 @@ export default class ProductImageHero extends NavigationMixin(
     );
   }
 
-  /** Text of the always-rendered status live region: Inactive (KAN-11) or Recently Launched (KAN-13). */
+  /**
+   * Text of the always-rendered status live region: Inactive (KAN-11) or Recently Launched (KAN-13), plus the
+   * discount (KAN-15) so a change after Edit/Save is announced.
+   */
   get inactiveAssistiveText() {
     if (this.isInactive) return this.labels.inactiveAssistive;
+    const parts = [];
     if (this.isRecentlyLaunched) {
-      return this.labels.recentAssistive.replace(
-        "{0}",
-        String(this.recentWindowDays)
+      parts.push(
+        this.labels.recentAssistive.replace(
+          "{0}",
+          String(this.recentWindowDays)
+        )
       );
     }
-    return "";
+    if (this.showDiscount) parts.push(this.discountAssistiveText);
+    return parts.join(" ");
   }
 
   get imageFrameClass() {

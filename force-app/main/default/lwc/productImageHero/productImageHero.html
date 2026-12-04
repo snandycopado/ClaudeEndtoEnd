@@ -61,6 +61,18 @@
                   {aiTag.label}
                 </span>
               </template>
+              <!-- KAN-15: discount badge in the top-left corner triangle, above the ribbon band. -->
+              <template lwc:if={showDiscount}>
+                <!-- Screen readers get the discount from the status live region above (announced on change). -->
+                <div class="discount-badge" data-id="discount-badge">
+                  <span class="discount-badge__value" aria-hidden="true"
+                    >{discountPercent}%</span
+                  >
+                  <span class="discount-badge__label" aria-hidden="true"
+                    >{labels.discountBadge}</span
+                  >
+                </div>
+              </template>
               <template lwc:if={hasImages}>
                 <img
                   class="product-image"

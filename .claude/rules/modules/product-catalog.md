@@ -32,12 +32,19 @@ Product record page with product images (KAN-9). Not the Product _integration_ (
   products created within that many days get a green diagonal ribbon top-left (KAN-14: same corner as INACTIVE, never both; 15rem band, top 2.5rem, left -4rem) (`recent-ribbon`, `data-id="recent-ribbon"`,
   label `Product_Recent_Banner`, aria-hidden; image not greyed). Inactive wins: only INACTIVE shows. The same `role="status"`
   span (`data-id="inactive-assistive"`) announces `Product_Recent_Assistive` ({0} = days). Evaluated on render, no timer.
+  KAN-15: optional `Discount__c` → active products with a value above 0 (rounded) get a round orange badge in the
+  top-left corner triangle, above the ribbon band (`discount-badge`, `data-id="discount-badge"`, z-index 2, 2.75rem,
+  "10%" over label `Product_Discount_Badge` "OFF"; own assistive text `Product_Discount_Assistive` "Discount: {0}%").
+  Blank/0/negative, inactive, or no field access → no badge.
 - `productImageUploader`: `lightning-file-upload` (png/jpg/jpeg/gif/webp, multiple) links files to the Product, then
   `ProductImageController.setProductImage(productId, last file's documentId)` → `notifyRecordUpdateAvailable`.
 
 ## Key objects
 
 - `Product2.Product_Image_Version_Id__c` (Text 18): ContentVersion Id of the current image. Not on the layout.
+- `Product2.Discount__c` (Percent 2,0, KAN-15): created by hand in the org; in the repo since KAN-15 (retrieved with
+  `Product2-Product Layout`, Product Information left column under Product Code). Product_Image_Manager read + edit,
+  Onboarding_Manager read.
 - `Product2.AI_Product__c` (Checkbox, default false, KAN-12): AI product flag. On `Product2-Product Layout` (Product
   Information, right column, under Active), edited in place; the layout is in the repo since KAN-12.
 - Images are Salesforce Files (ContentDocumentLink to the Product). Never deleted by the feature.
@@ -46,7 +53,7 @@ Product record page with product images (KAN-9). Not the Product _integration_ (
 - Permission sets: **Product_Image_Manager** (uploaders: Product2 Read/Edit, field edit, Pricebook2 read, class, app,
   tab; assigned manually). **Onboarding_Manager** sees the page read-only (field read, Pricebook2 read, class).
   No permission needed for KAN-13 (CreatedDate is a system audit field). Both grant read on Product2.ProductCode and Product2.Family (KAN-10) and Product2.IsActive (KAN-11). AI_Product__c (KAN-12): Product_Image_Manager read + edit, Onboarding_Manager read.
-- Custom labels (`labels/CustomLabels.labels-meta.xml`, category Product_Catalog): Product_Inactive_Banner, Product_Inactive_Assistive, Product_AI_Tag, Product_Traditional_Tag, Product_Recent_Banner, Product_Recent_Assistive.
+- Custom labels (`labels/CustomLabels.labels-meta.xml`, category Product_Catalog): Product_Inactive_Banner, Product_Inactive_Assistive, Product_AI_Tag, Product_Traditional_Tag, Product_Recent_Banner, Product_Recent_Assistive, Product_Discount_Badge, Product_Discount_Assistive.
 
 ## Known limitations
 
@@ -57,4 +64,4 @@ Product record page with product images (KAN-9). Not the Product _integration_ (
 
 ## Tests
 
-`ProductImageControllerTest` (developer runs it). E2E (if chosen): `specs/product/product-image.e2e.js`, TC-14..17; `specs/product/product-detail-fields.e2e.js`, TC-18..20; `specs/product/product-inactive-banner.e2e.js`, TC-21..24; KAN-12 proposed TC-25..28; KAN-13 proposed TC-29..32; KAN-14 proposed TC-33..35.
+`ProductImageControllerTest` (developer runs it). E2E (if chosen): `specs/product/product-image.e2e.js`, TC-14..17; `specs/product/product-detail-fields.e2e.js`, TC-18..20; `specs/product/product-inactive-banner.e2e.js`, TC-21..24; KAN-12 proposed TC-25..28; KAN-13 proposed TC-29..32; KAN-14 proposed TC-33..35; KAN-15 proposed TC-36..38.
