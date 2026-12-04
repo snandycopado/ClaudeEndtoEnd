@@ -9,5 +9,5 @@
 | Jira            | https://suman-nandy.atlassian.net/browse/KAN-16                             |
 | Module          | product-catalog                                                             |
 | Branch          | feature/KAN-16-title-band                                                   |
-| PR              | —                                                                           |
-| Status          | Deployed to esm-dev (job 0Afbm00000r1h4RCAQ)                                |
+| PR              | https://github.com/snandycopado/ClaudeEndtoEnd/pull/20 (E2E: #21)           |
+| Status          | Verified and merged (2026-12-04)                                            |
