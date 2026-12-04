@@ -36,6 +36,9 @@ Product record page with product images (KAN-9). Not the Product _integration_ (
   top-left corner triangle, above the ribbon band (`discount-badge`, `data-id="discount-badge"`, z-index 2, 2.75rem,
   "10%" over label `Product_Discount_Badge` "OFF"; own assistive text `Product_Discount_Assistive` "Discount: {0}%").
   Blank/0/negative, inactive, or no field access → no badge.
+  KAN-16: `Name` in a full-width dark band along the bottom edge inside the image frame (`title-band`,
+  `data-id="title-band"`, one line with ellipsis, `title` = full name, aria-hidden because the heading already reads it).
+  Every product (not greyed when inactive); `.image-frame` has extra bottom padding (+2.25rem) so the band never covers the picture.
 - `productImageUploader`: `lightning-file-upload` (png/jpg/jpeg/gif/webp, multiple) links files to the Product, then
   `ProductImageController.setProductImage(productId, last file's documentId)` → `notifyRecordUpdateAvailable`.
 
@@ -64,4 +67,4 @@ Product record page with product images (KAN-9). Not the Product _integration_ (
 
 ## Tests
 
-`ProductImageControllerTest` (developer runs it). E2E (if chosen): `specs/product/product-image.e2e.js`, TC-14..17; `specs/product/product-detail-fields.e2e.js`, TC-18..20; `specs/product/product-inactive-banner.e2e.js`, TC-21..24; KAN-12 proposed TC-25..28; KAN-13 proposed TC-29..32; KAN-14 proposed TC-33..35; KAN-15 proposed TC-36..38.
+`ProductImageControllerTest` (developer runs it). E2E (if chosen): `specs/product/product-image.e2e.js`, TC-14..17; `specs/product/product-detail-fields.e2e.js`, TC-18..20; `specs/product/product-inactive-banner.e2e.js`, TC-21..24; KAN-12 proposed TC-25..28; KAN-13 proposed TC-29..32; KAN-14 proposed TC-33..35; KAN-15 proposed TC-36..38; KAN-16 proposed TC-39..41.

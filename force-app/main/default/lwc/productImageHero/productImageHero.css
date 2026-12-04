@@ -7,8 +7,35 @@
   overflow: hidden;
   min-height: 15rem;
   padding: var(--slds-g-spacing-4, 1rem);
+  /* KAN-16: room for the title band (about 2.25rem tall) so it never covers the picture or the placeholder text. */
+  padding-bottom: calc(var(--slds-g-spacing-4, 1rem) + 2.25rem);
   border-radius: var(--slds-g-radius-border-3, 0.5rem);
   background: var(--slds-g-color-neutral-base-95, #f3f3f3);
+}
+
+/* KAN-16: product name along the bottom edge of the frame, same text treatment as the ribbons. Not greyed on
+   inactive products (the grey filter is on .product-image only). Rounded corners come from the frame's overflow. */
+.title-band {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  padding: var(--slds-g-spacing-2, 0.5rem) var(--slds-g-spacing-4, 1rem);
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  text-align: center;
+  text-transform: uppercase;
+  font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
+  font-weight: var(--slds-g-font-weight-bold, 700);
+  /* Fixed line-height keeps the band (2 x 0.5rem + 0.75rem x 1.25 ≈ 1.95rem) inside the 2.25rem reserved above. */
+  line-height: var(--slds-g-font-line-height-1, 1.25);
+  letter-spacing: 0.05em;
+  color: var(--slds-g-color-neutral-base-100, #ffffff);
+  background: var(--slds-g-color-neutral-base-10, #181818);
+  /* Shadow cast upward: the band sits on the frame's bottom edge, so a downward shadow would be clipped. */
+  box-shadow: 0 -2px 4px rgba(0, 0, 0, 0.2);
 }
 
 .product-image {
