@@ -1,0 +1,67 @@
+---
+paths:
+  - "force-app/**/ProductImage*"
+  - "force-app/**/productImage*"
+  - "force-app/**/Product_Image*"
+  - "force-app/**/Product_Record_Page*"
+  - "force-app/**/objects/Product2/**"
+---
+
+# Product Catalog module (prefix: ProductImage / productImage / Product_Image)
+
+Product record page with product images (KAN-9). Not the Product _integration_ (rules/integrations/product.md).
+
+## Entry points
+
+- FlexiPage `Product_Record_Page` (template `recordHomeSingleColTemplateDesktop`): header = LWC `productImageHero`;
+  main = tabs **Details** (`force:detailPanel`), **Product Image** (LWC `productImageUploader`), **Related**.
+  Active as the **app default in Boarding Automation** (`actionOverrides` in `applications/Boarding_Automation`, View,
+  Large). Other apps keep the standard page unless an admin activates it as org default.
+- `productImageHero`: `getRecord` (Name; optional ProductCode, Family, Description, image field) + cacheable
+  `ProductImageController.getProductHero` (image files newest first, max 10; Standard Price Book price). Under the price:
+  labelled rows **Product Code** and **Product Family** (KAN-10; empty → "—", row hidden when the field is not readable —
+  detected by the optional field missing from the getRecord result). No brand line above the name any more. When `Product_Image_Version_Id__c` changes it calls `refreshApex` (how a new upload appears).
+  Images load from `/sfc/servlet.shepherd/version/download/<ContentVersionId>`.
+  KAN-11: optional `IsActive` → when exactly `false` the image frame gets `image-frame_inactive` (greyscale, 55% opacity) and a
+  red diagonal ribbon (label `Product_Inactive_Banner`, also over the placeholder); an always-rendered `role="status"`
+  span announces `Product_Inactive_Assistive`. IsActive not readable → no ribbon, no error. LDS refreshes it after Edit/Save.
+  KAN-12: optional `AI_Product__c` → pill tag in the top-right of the image frame (`data-id="ai-tag"`): true = "AI Enabled"
+  (`product-tag_ai`, brand blue, decorative `utility:einstein`), false = "Traditional Product" (`product-tag_traditional`, grey).
+  Field not readable → no tag, no error. Not greyed by the KAN-11 filter; coexists with the ribbon (top-left).
+  KAN-13: optional `CreatedDate` + App Builder property `recentDays` (Integer, default 30, min 1; invalid → 30) → active
+  products created within that many days get a green diagonal ribbon top-left (KAN-14: same corner as INACTIVE, never both; 15rem band, top 2.5rem, left -4rem) (`recent-ribbon`, `data-id="recent-ribbon"`,
+  label `Product_Recent_Banner`, aria-hidden; image not greyed). Inactive wins: only INACTIVE shows. The same `role="status"`
+  span (`data-id="inactive-assistive"`) announces `Product_Recent_Assistive` ({0} = days). Evaluated on render, no timer.
+  KAN-15: optional `Discount__c` → active products with a value above 0 (rounded) get a round orange badge in the
+  top-left corner triangle, above the ribbon band (`discount-badge`, `data-id="discount-badge"`, z-index 2, 2.75rem,
+  "10%" over label `Product_Discount_Badge` "OFF"; own assistive text `Product_Discount_Assistive` "Discount: {0}%").
+  Blank/0/negative, inactive, or no field access → no badge.
+- `productImageUploader`: `lightning-file-upload` (png/jpg/jpeg/gif/webp, multiple) links files to the Product, then
+  `ProductImageController.setProductImage(productId, last file's documentId)` → `notifyRecordUpdateAvailable`.
+
+## Key objects
+
+- `Product2.Product_Image_Version_Id__c` (Text 18): ContentVersion Id of the current image. Not on the layout.
+- `Product2.Discount__c` (Percent 2,0, KAN-15): created by hand in the org; in the repo since KAN-15 (retrieved with
+  `Product2-Product Layout`, Product Information left column under Product Code). Product_Image_Manager read + edit,
+  Onboarding_Manager read.
+- `Product2.AI_Product__c` (Checkbox, default false, KAN-12): AI product flag. On `Product2-Product Layout` (Product
+  Information, right column, under Active), edited in place; the layout is in the repo since KAN-12.
+- Images are Salesforce Files (ContentDocumentLink to the Product). Never deleted by the feature.
+- `ProductImageService` (with sharing, USER_MODE): `getHero`, `setImage` (file must be linked to the product and be an
+  image → else `ValidationException`; `update as user`). Price is skipped when the user can't read PricebookEntry.
+- Permission sets: **Product_Image_Manager** (uploaders: Product2 Read/Edit, field edit, Pricebook2 read, class, app,
+  tab; assigned manually). **Onboarding_Manager** sees the page read-only (field read, Pricebook2 read, class).
+  No permission needed for KAN-13 (CreatedDate is a system audit field). Both grant read on Product2.ProductCode and Product2.Family (KAN-10) and Product2.IsActive (KAN-11). AI_Product__c (KAN-12): Product_Image_Manager read + edit, Onboarding_Manager read.
+- Custom labels (`labels/CustomLabels.labels-meta.xml`, category Product_Catalog): Product_Inactive_Banner, Product_Inactive_Assistive, Product_AI_Tag, Product_Traditional_Tag, Product_Recent_Banner, Product_Recent_Assistive, Product_Discount_Badge, Product_Discount_Assistive.
+
+## Known limitations
+
+- Rating, reviews, MRP / % off and Specifications / Reviews tabs from the KAN-9 mock-up are not built (no data).
+- A non-image file uploaded through the API stays attached; it is only rejected as the product image.
+- Price = Standard Price Book only.
+- "Recently launched" = CreatedDate (no launch-date field): an imported or recreated product counts as new.
+
+## Tests
+
+`ProductImageControllerTest` (developer runs it). E2E (if chosen): `specs/product/product-image.e2e.js`, TC-14..17; `specs/product/product-detail-fields.e2e.js`, TC-18..20; `specs/product/product-inactive-banner.e2e.js`, TC-21..24; KAN-12 proposed TC-25..28; KAN-13 proposed TC-29..32; KAN-14 proposed TC-33..35; KAN-15 proposed TC-36..38.

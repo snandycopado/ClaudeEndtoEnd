@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<CustomLabels xmlns="http://soap.sforce.com/2006/04/metadata">
+    <labels>
+        <fullName>Product_AI_Tag</fullName>
+        <categories>Product_Catalog</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Product tag: AI product</shortDescription>
+        <value>AI Enabled</value>
+    </labels>
+    <labels>
+        <fullName>Product_Discount_Assistive</fullName>
+        <categories>Product_Catalog</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Product discount screen-reader text</shortDescription>
+        <value>Discount: {0}%</value>
+    </labels>
+    <labels>
+        <fullName>Product_Discount_Badge</fullName>
+        <categories>Product_Catalog</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Product discount badge suffix</shortDescription>
+        <value>OFF</value>
+    </labels>
+    <labels>
+        <fullName>Product_Inactive_Assistive</fullName>
+        <categories>Product_Catalog</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Product inactive (screen reader)</shortDescription>
+        <value>This product is inactive.</value>
+    </labels>
+    <labels>
+        <fullName>Product_Inactive_Banner</fullName>
+        <categories>Product_Catalog</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Product inactive ribbon</shortDescription>
+        <value>INACTIVE</value>
+    </labels>
+    <labels>
+        <fullName>Product_Recent_Assistive</fullName>
+        <categories>Product_Catalog</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription
+    >Product recently launched (screen reader)</shortDescription>
+        <value>This product was launched in the last {0} days.</value>
+    </labels>
+    <labels>
+        <fullName>Product_Recent_Banner</fullName>
+        <categories>Product_Catalog</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Product recently launched ribbon</shortDescription>
+        <value>Recently Launched</value>
+    </labels>
+    <labels>
+        <fullName>Product_Traditional_Tag</fullName>
+        <categories>Product_Catalog</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Product tag: traditional product</shortDescription>
+        <value>Traditional Product</value>
+    </labels>
+</CustomLabels>
