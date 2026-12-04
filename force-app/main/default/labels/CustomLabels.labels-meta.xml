@@ -9,6 +9,22 @@
         <value>AI Enabled</value>
     </labels>
     <labels>
+        <fullName>Product_Discount_Assistive</fullName>
+        <categories>Product_Catalog</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Product discount screen-reader text</shortDescription>
+        <value>Discount: {0}%</value>
+    </labels>
+    <labels>
+        <fullName>Product_Discount_Badge</fullName>
+        <categories>Product_Catalog</categories>
+        <language>en_US</language>
+        <protected>false</protected>
+        <shortDescription>Product discount badge suffix</shortDescription>
+        <value>OFF</value>
+    </labels>
+    <labels>
         <fullName>Product_Inactive_Assistive</fullName>
         <categories>Product_Catalog</categories>
         <language>en_US</language>

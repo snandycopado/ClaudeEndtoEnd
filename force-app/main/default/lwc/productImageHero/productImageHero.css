@@ -92,6 +92,38 @@
   background: var(--slds-g-color-neutral-base-90, #e5e5e5);
 }
 
+/* KAN-15: discount badge, round, in the top-left corner triangle above the ribbon band (shown for active products
+   only, so it sits next to the RECENTLY LAUNCHED band, never the INACTIVE one). */
+.discount-badge {
+  position: absolute;
+  top: var(--slds-g-spacing-1, 0.25rem);
+  left: var(--slds-g-spacing-1, 0.25rem);
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  /* Circle size: no SLDS sizing hook is 2.75rem; it is what fits inside the corner triangle. */
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--slds-g-radius-border-circle, 50%);
+  line-height: var(--slds-g-font-line-height-1, 1);
+  font-weight: var(--slds-g-font-weight-bold, 700);
+  color: var(--slds-g-color-neutral-base-10, #181818);
+  background: var(--slds-g-color-warning-base-70, #fe9339);
+  box-shadow: var(--slds-g-shadow-2, 0 2px 4px rgba(0, 0, 0, 0.2));
+  pointer-events: none;
+}
+
+.discount-badge__value {
+  font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
+}
+
+.discount-badge__label {
+  font-size: var(--slds-g-font-scale-neg-3, 0.625rem);
+  text-transform: uppercase;
+}
+
 .dot {
   width: 0.5rem;
   height: 0.5rem;
