@@ -9,5 +9,5 @@
 | Jira            | https://suman-nandy.atlassian.net/browse/KAN-14                             |
 | Module          | product-catalog                                                             |
 | Branch          | feature/KAN-14-recent-ribbon-placement                                      |
-| PR              | —                                                                           |
-| Status          | Deployed to esm-dev (job 0Afbm00000quUqICAU)                                |
+| PR              | https://github.com/snandycopado/ClaudeEndtoEnd/pull/18                      |
+| Status          | Verified and merged (2026-12-04)                                            |
