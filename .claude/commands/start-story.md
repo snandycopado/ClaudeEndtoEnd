@@ -120,7 +120,10 @@ push, comment on the PR, update the Deployment Tracker, then ask the **Verify** 
 2. Jira: move <KEY> to **Done** and comment with the PR link and "Verified by <user> on <date>".
 3. Confluence page: set Status to "Verified and merged" and record the verification in the Deployment Tracker.
    Update Status in the link file; commit and push.
-4. End with exactly this line on its own: **✅ Process completed. Ready for the next story.**
+4. Refresh the knowledge graph so the next story plans against the merged code:
+   `node .claude/skills/graphify-kb/build.mjs` (local, about 6 s; output in `.claude/graphify-out/`, git-ignored, never commit it).
+   If graphify is not installed, say so in one line and continue.
+5. End with exactly this line on its own: **✅ Process completed. Ready for the next story.**
 
 ## 8. Jira updates
 

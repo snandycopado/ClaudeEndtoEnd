@@ -46,7 +46,8 @@ Module knowledge is in `.claude/rules/` and loads automatically when you open ma
 
 Start every story with `/start-story <KEY or Jira link>` (.claude/commands/start-story.md).
 
-1. Read the story and the module/framework design pages in Confluence. Write the design document as a Confluence page
+1. Read the story, the module/framework design pages in Confluence (design intent) and the knowledge graph (as-built
+   structure: `graphify explain/affected`, skill graphify-kb), then confirm in the code. Write the design document as a Confluence page
    `<KEY>: <title>` (skill: story-to-plan → confluence-design) plus the link file `.claude/docs/stories/<KEY>.md`, with four sections:
    Story Description, High Level Design, Low Level Design, Deployment Tracker (with manual steps). STOP for approval
    with the buttons **Approve / Need improvement** (AskUserQuestion), never a plain-text question. Right before the
@@ -108,6 +109,7 @@ or any other metadata or data needs the user's explicit approval for that specif
 - Validate with tests (developer, optional): `node .claude/skills/sf-deploy/deploy.mjs --validate --tests <A,B> --metadata <Type:Name>`
 - Deploy: `node .claude/skills/sf-deploy/deploy.mjs --metadata <Type:Name> [...]` (guarded; NoTestRun, no dry run)
 - E2E UI tests (Claude runs them after deploy): `npm run test:e2e [-- specs/<module>] [-- -g "TC-04"]` · watch: `npm run test:e2e:headed` · report: `npm run test:e2e:report`
+- Knowledge graph (graphify, local, no LLM): build/update `/graphify-kb` (`node .claude/skills/graphify-kb/build.mjs`) · planning: `node .claude/skills/graphify-kb/build.mjs --if-stale` · ask: `graphify explain|affected|path|query … --graph .claude/graphify-out/graph.json` · output `.claude/graphify-out/` (self git-ignored; nothing at the repo root)
 - Tests (developer runs them, not Claude): `sf apex run test --class-names <Tests> --target-org <alias> --result-format human --code-coverage --wait 20`
 
 ## Guardrails

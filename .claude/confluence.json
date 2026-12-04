@@ -26,7 +26,8 @@
       "pages": {
         "Trigger Framework": "557093",
         "Exception Framework": "65889",
-        "Integration Framework (not built yet)": "229511"
+        "Integration Framework (not built yet)": "229511",
+        "Knowledge Graph Framework (graphify)": "3145730"
       }
     }
   },
