@@ -93,6 +93,17 @@
                   </p>
                 </div>
               </template>
+              <!-- KAN-16: product name in a band along the bottom of the frame. aria-hidden: the heading already reads it. -->
+              <template lwc:if={name}>
+                <div
+                  class="title-band"
+                  data-id="title-band"
+                  title={name}
+                  aria-hidden="true"
+                >
+                  {name}
+                </div>
+              </template>
             </div>
             <template lwc:if={hasMany}>
               <div

@@ -53,6 +53,7 @@ function reduceError(error) {
  * KAN-13: active products created within `recentDays` days get a green "RECENTLY LAUNCHED" ribbon; KAN-14:
  *   top-left, the same corner as INACTIVE (never both).
  * KAN-15: active products with Discount__c above 0 get a round "10% / OFF" badge in the top-left corner triangle.
+ * KAN-16: the product name in a dark band along the bottom of the image frame (reuses the `name` getter).
  */
 export default class ProductImageHero extends NavigationMixin(
   LightningElement
