@@ -22,7 +22,8 @@ like a user, and verifies each feature in the UI **and** in the data (SOQL).
 │       └── boarding-automation-app.e2e.js TC-11 … TC-13 (KAN-8)
 │   └── product/
 │       └── product-detail-fields.e2e.js   TC-18 … TC-20 (KAN-10, serial)
-│       └── product-inactive-banner.e2e.js TC-21 … TC-24 (KAN-11, serial; runs 21, 24, 22, 23)
+│       ├── product-inactive-banner.e2e.js TC-21 … TC-24 (KAN-11, serial; runs 21, 24, 22, 23)
+│       └── product-title-band.e2e.js      TC-39 … TC-41 (KAN-16, serial)
 ├── .auth/                     session state (git-ignored — live session)
 └── results/                   report/, artifacts/, results.json (git-ignored)
 ```
@@ -65,6 +66,9 @@ like a user, and verifies each feature in the UI **and** in the data (SOQL).
 | TC-22 | Hero **Edit** → check Active → Save                                                 | Ribbon gone without reload, no inactive class, assistive text empty; IsActive true (KAN-11)                         |
 | TC-23 | Hero **Edit** → uncheck Active → Save                                               | Ribbon shows again without reload; IsActive false (KAN-11)                                                          |
 | TC-24 | Inactive product, read the `role=status` span                                       | Text "This product is inactive."; ribbon is aria-hidden (KAN-11)                                                    |
+| TC-39 | New active product → open it                                                        | Name band at the bottom of the image frame, below the placeholder; Name and IsActive true (KAN-16)                  |
+| TC-40 | Hero **Edit** → 120-character name → Save                                           | Band updates without reload, one line, truncated, title = full name; Name updated (KAN-16)                          |
+| TC-41 | Hero **Edit** → uncheck Active → Save                                               | INACTIVE ribbon shows, band still visible and not greyed; IsActive false (KAN-16)                                   |
 | TC-09 | New Account record type list; create **United States** account and start onboarding | Country record types offered, Customer not; US template keys (KAN-2)                                                |
 
 ## Test data
