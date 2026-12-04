@@ -28,6 +28,12 @@ class ProductHero {
   ribbon() {
     return this.root.locator('[data-id="inactive-ribbon"]');
   }
+  titleBand() {
+    return this.root.locator('[data-id="image-frame"] [data-id="title-band"]');
+  }
+  placeholder() {
+    return this.frame().locator(".placeholder");
+  }
   assistive() {
     return this.root.locator(
       'span[data-id="inactive-assistive"][role="status"]'
