@@ -64,7 +64,7 @@
   pointer-events: none;
 }
 
-/* KAN-13: recently launched product — green diagonal ribbon. Image not greyed.
+/* KAN-13: recently launched product — diagonal ribbon (red since KAN-17). Image not greyed.
    KAN-14: top-left, the same corner and angle as INACTIVE (the two never show together). Wider band set further in
    so the longer text is not cut off by the corner. */
 .recent-ribbon {
@@ -83,7 +83,8 @@
   font-weight: var(--slds-g-font-weight-bold, 700);
   letter-spacing: 0.05em;
   color: var(--slds-g-color-neutral-base-100, #ffffff);
-  background: var(--slds-g-color-success-base-50, #2e844a);
+  /* KAN-17: red, a brighter shade than INACTIVE (error-base-40) so the two ribbons stay distinguishable. */
+  background: var(--slds-g-color-error-base-50, #ea001e);
   box-shadow: var(--slds-g-shadow-2, 0 2px 4px rgba(0, 0, 0, 0.2));
   pointer-events: none;
 }

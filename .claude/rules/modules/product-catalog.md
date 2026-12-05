@@ -29,7 +29,7 @@ Product record page with product images (KAN-9). Not the Product _integration_ (
   (`product-tag_ai`, brand blue, decorative `utility:einstein`), false = "Traditional Product" (`product-tag_traditional`, grey).
   Field not readable → no tag, no error. Not greyed by the KAN-11 filter; coexists with the ribbon (top-left).
   KAN-13: optional `CreatedDate` + App Builder property `recentDays` (Integer, default 30, min 1; invalid → 30) → active
-  products created within that many days get a green diagonal ribbon top-left (KAN-14: same corner as INACTIVE, never both; 15rem band, top 2.5rem, left -4rem) (`recent-ribbon`, `data-id="recent-ribbon"`,
+  products created within that many days get a red diagonal ribbon top-left (KAN-17: `error-base-50` #ea001e, brighter than INACTIVE `error-base-40`; was green) (KAN-14: same corner as INACTIVE, never both; 15rem band, top 2.5rem, left -4rem) (`recent-ribbon`, `data-id="recent-ribbon"`,
   label `Product_Recent_Banner`, aria-hidden; image not greyed). Inactive wins: only INACTIVE shows. The same `role="status"`
   span (`data-id="inactive-assistive"`) announces `Product_Recent_Assistive` ({0} = days). Evaluated on render, no timer.
   KAN-15: optional `Discount__c` → active products with a value above 0 (rounded) get a round orange badge in the
@@ -67,4 +67,4 @@ Product record page with product images (KAN-9). Not the Product _integration_ (
 
 ## Tests
 
-`ProductImageControllerTest` (developer runs it). E2E (if chosen): `specs/product/product-image.e2e.js`, TC-14..17; `specs/product/product-detail-fields.e2e.js`, TC-18..20; `specs/product/product-inactive-banner.e2e.js`, TC-21..24; KAN-12 proposed TC-25..28; KAN-13 proposed TC-29..32; KAN-14 proposed TC-33..35; KAN-15 proposed TC-36..38; KAN-16 proposed TC-39..41.
+`ProductImageControllerTest` (developer runs it). E2E (if chosen): `specs/product/product-image.e2e.js`, TC-14..17; `specs/product/product-detail-fields.e2e.js`, TC-18..20; `specs/product/product-inactive-banner.e2e.js`, TC-21..24; KAN-12 proposed TC-25..28; KAN-13 proposed TC-29..32; KAN-14 proposed TC-33..35; KAN-15 proposed TC-36..38; KAN-16 proposed TC-39..41; KAN-17 proposed TC-42..43 (ribbon colour).
