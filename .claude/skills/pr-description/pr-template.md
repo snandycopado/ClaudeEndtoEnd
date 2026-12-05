@@ -17,7 +17,8 @@
 | Deploy to developer org (job id) | Succeeded, NoTestRun: `0Af…`                                                                                    |
 | Code review (sf-code-review)     | No Blockers                                                                                                     |
 | Design documents (Confluence)    | Story page: <link> · Module page updated: <page link> (or "no change")                                          |
-| E2E UI tests (Playwright)        | Asked after this PR; written and run in a separate E2E PR (link added as a comment), or "skipped by the user"   |
+| Verified in esm-dev              | Feature working fine: confirmed by <user> on <date>, before this PR                                             |
+| E2E UI tests (Playwright)        | Scripts in this PR: <n> passed / <n> failed (bugs fixed after verification: …), or "skipped by the user"        |
 | Jest / Apex tests                | Not written or run by Claude. Developer to run them and add any needed (suggested cases in the plan, section 3) |
 
 ### Manual steps (from the Deployment Tracker)
