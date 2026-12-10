@@ -44,7 +44,8 @@ Module knowledge is in `.claude/rules/` and loads automatically when you open ma
 
 ## How you work (every user story)
 
-Start every story with `/start-story <KEY or Jira link>` (.claude/commands/start-story.md).
+Start every story with `/start-story <KEY or Jira link>` (.claude/commands/start-story.md), **in a new session**
+(`/clear` or a new Claude Code session first): one story per session, so contexts never mix.
 
 1. Read the story, the module/framework design pages in Confluence (design intent) and the knowledge graph (as-built
    structure: `graphify explain/affected`, skill graphify-kb), then confirm in the code. Write the design document as a Confluence page
@@ -66,19 +67,20 @@ Start every story with `/start-story <KEY or Jira link>` (.claude/commands/start
 6. Update the Deployment Tracker on the Confluence page (manual steps, status), the module rule file, and the module's
    page in Confluence _Module Wise Design Document_ (current module design; story added to its Stories list) in the same change.
    Read the page again before building and before the PR, because people may edit it.
-7. pr-description skill → push the branch, open the **story PR** (feature code only, no E2E tests).
-   7b. **E2E — asked only now, after the story PR is open**: one button dialog with **E2E tests** (Yes / No) and
-   **Run mode** (background / browser), each saying why. Yes → branch `feature/<KEY>-e2e-tests` from the story branch;
-   the e2e-test skill (e2e-tester subagent) writes a `TC-nn` scenario per acceptance criterion and runs them in the chosen
-   mode; a story-caused failure is fixed on the **story** branch and redeployed. Open a **separate E2E PR** (base: the
-   story branch) with the specs and the result. No → write "E2E skipped by the user" in the tracker and the story PR.
-8. Ask the user to verify in esm-dev with the buttons **Feature working fine / Need improvement**. Need improvement →
-   get the text, fix, redeploy, ask again. Feature working fine → merge the story PR (then the E2E PR, if any), set Jira
-   to Done, update the plan, and end with "✅ Process completed. Ready for the next story." (details:
-   .claude/commands/start-story.md step 7).
+7. **Verify (gate 2)** — ask the user to verify in esm-dev with the buttons **Feature working fine / Need improvement**.
+   Need improvement → get the text, fix, redeploy, ask again. Feature working fine → step 8.
+8. **Automated tests — asked right after "Feature working fine"**: one button dialog with **Automated tests**
+   (Yes / No) and **Run mode** (background / browser), each saying why. Yes → on the **same story branch**, the e2e-test
+   skill (e2e-tester subagent) writes a `TC-nn` script per acceptance criterion and runs them in the chosen mode; a
+   bug the scripts find is fixed on the story branch and redeployed, then the scripts run again. No → write
+   "E2E skipped by the user" in the tracker.
+9. pr-description skill → push the branch, open **one PR** for the story: the feature code plus, if chosen, the test
+   scripts and their result. Never a separate test PR.
+10. Merge the PR, set Jira to Done, update the plan, and end with "✅ Process completed. Ready for the next story."
+    (details: .claude/commands/start-story.md steps 7–9).
 
-**After the plan is approved, do not ask questions** except the E2E dialog in step 7b and the Verify buttons in step 8.
-Run steps 2–7 end to end. Stop only for a real blocker (a deploy
+**After the plan is approved, do not ask questions** except the Verify buttons in step 7 and the automated-test dialog
+in step 8. Run steps 2–6 end to end, and 9–10 straight after the test step. Stop only for a real blocker (a deploy
 failure you cannot fix, a hook block, or a change of scope) or a **destructive change**. Record deviations in the plan
 and the PR. Questions belong in planning, before "Approve this plan?".
 
@@ -88,7 +90,7 @@ redeploy straight away (NoTestRun) and report the job id.
 **How to ask (every question).** Ask as few questions as possible: put all planning questions in one button dialog,
 and never ask about something a default or the plan already decides. Every question must say in plain English **why**
 Claude is asking and what changes with the answer, in the question text itself, for example: "Should I write automated
-UI tests for KAN-9? I am asking because they add about 5 minutes, create test records in esm-dev and go into a separate PR."
+UI tests for KAN-9? I am asking because they add about 5 minutes, create test records in esm-dev and go into the story PR."
 
 **Destructive changes are the one exception: always ask first.** Deleting a class, trigger, field, object, record type
 or any other metadata or data needs the user's explicit approval for that specific change, even after plan approval.

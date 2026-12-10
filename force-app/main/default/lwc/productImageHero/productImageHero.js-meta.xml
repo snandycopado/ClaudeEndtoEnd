@@ -2,7 +2,7 @@
 <LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>67.0</apiVersion>
     <description
-  >KAN-9 to KAN-13: Product header with an image gallery (Inactive / Recently Launched ribbons, AI tag), name, standard price, Product Code, Product Family and description.</description>
+  >KAN-9 to KAN-19: Product header with an image gallery (Inactive ribbon, AI tag, discount badge, Recently Added tag, title band), name, standard price, Product Code, Product Family and description.</description>
     <isExposed>true</isExposed>
     <masterLabel>Product Image Hero</masterLabel>
     <targets>
@@ -13,13 +13,15 @@
             <objects>
                 <object>Product2</object>
             </objects>
+            <!-- KAN-18: unused since the Recently Launched ribbon was removed. Salesforce refuses to remove a property
+                 while the component is on a Lightning page (Product_Record_Page), so it stays, with no effect. -->
             <property
         name="recentDays"
         type="Integer"
         default="30"
         min="1"
-        label="Recently launched window (days)"
-        description="KAN-13: products created within this many days show the Recently Launched ribbon."
+        label="Recently launched window (days) - unused"
+        description="KAN-18: no effect. The Recently Launched ribbon was removed; kept because the component is in use on a page."
       />
         </targetConfig>
     </targetConfigs>

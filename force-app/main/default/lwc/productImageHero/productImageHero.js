@@ -20,16 +20,14 @@ import INACTIVE_ASSISTIVE_LABEL from "@salesforce/label/c.Product_Inactive_Assis
 import AI_PRODUCT_FIELD from "@salesforce/schema/Product2.AI_Product__c";
 import AI_TAG_LABEL from "@salesforce/label/c.Product_AI_Tag";
 import TRADITIONAL_TAG_LABEL from "@salesforce/label/c.Product_Traditional_Tag";
-import CREATED_DATE_FIELD from "@salesforce/schema/Product2.CreatedDate";
-import RECENT_BANNER_LABEL from "@salesforce/label/c.Product_Recent_Banner";
-import RECENT_ASSISTIVE_LABEL from "@salesforce/label/c.Product_Recent_Assistive";
 import DISCOUNT_FIELD from "@salesforce/schema/Product2.Discount__c";
 import DISCOUNT_BADGE_LABEL from "@salesforce/label/c.Product_Discount_Badge";
 import DISCOUNT_ASSISTIVE_LABEL from "@salesforce/label/c.Product_Discount_Assistive";
+import CREATED_DATE_FIELD from "@salesforce/schema/Product2.CreatedDate";
+import RECENT_TAG_LABEL from "@salesforce/label/c.Product_Recent_Banner";
+import RECENT_ASSISTIVE_LABEL from "@salesforce/label/c.Product_Recent_Assistive";
 
 const EMPTY_VALUE = "—";
-const DAY_MS = 24 * 60 * 60 * 1000;
-const DEFAULT_RECENT_DAYS = 30;
 // KAN-10: labelled rows under the price, in this order.
 const DETAIL_FIELDS = [
   { label: "Product Code", field: CODE_FIELD },
@@ -50,18 +48,23 @@ function reduceError(error) {
  * Product Code, Product Family and description on the right. Refreshes the gallery when Product_Image_Version_Id__c changes (a new upload).
  * KAN-11: inactive products (IsActive = false) get an "INACTIVE" ribbon over the image frame and a greyed-out image.
  * KAN-12: an "AI Enabled" / "Traditional Product" tag (AI_Product__c) in the top-right corner of the image frame.
- * KAN-13: active products created within `recentDays` days get a green "RECENTLY LAUNCHED" ribbon; KAN-14:
- *   top-left, the same corner as INACTIVE (never both).
+ * KAN-13/KAN-14/KAN-17: "RECENTLY LAUNCHED" ribbon; removed by KAN-18 (its App Builder property stays, unused).
  * KAN-15: active products with Discount__c above 0 get a round "10% / OFF" badge in the top-left corner triangle.
  * KAN-16: the product name in a dark band along the bottom of the image frame (reuses the `name` getter).
+ * KAN-19: active products created within the last calendar month get a green "Recently Added" pill in the top-left
+ * corner (next to the discount badge when there is one).
  */
 export default class ProductImageHero extends NavigationMixin(
   LightningElement
 ) {
   @api recordId;
 
-  /** KAN-13: Recently Launched window in days, set in Lightning App Builder (default 30). */
-  @api recentDays = DEFAULT_RECENT_DAYS;
+  /**
+   * KAN-18: no effect. Was the Recently Launched window (KAN-13); Salesforce won't remove an App Builder property
+   * while the component is on a Lightning page, so the public property stays to match js-meta.xml.
+   * KAN-19 does not use it either: its window is one calendar month, not a number of days.
+   */
+  @api recentDays = 30;
 
   /**
    * KAN-10: this page has no standard highlights panel (the hero replaces it), so the record Edit action lives here.
@@ -105,8 +108,8 @@ export default class ProductImageHero extends NavigationMixin(
       IMAGE_FIELD,
       IS_ACTIVE_FIELD,
       AI_PRODUCT_FIELD,
-      CREATED_DATE_FIELD,
-      DISCOUNT_FIELD
+      DISCOUNT_FIELD,
+      CREATED_DATE_FIELD
     ]
   })
   wiredProduct({ data, error }) {
@@ -177,11 +180,42 @@ export default class ProductImageHero extends NavigationMixin(
     inactiveAssistive: INACTIVE_ASSISTIVE_LABEL,
     aiTag: AI_TAG_LABEL,
     traditionalTag: TRADITIONAL_TAG_LABEL,
-    recentBanner: RECENT_BANNER_LABEL,
-    recentAssistive: RECENT_ASSISTIVE_LABEL,
     discountBadge: DISCOUNT_BADGE_LABEL,
-    discountAssistive: DISCOUNT_ASSISTIVE_LABEL
+    discountAssistive: DISCOUNT_ASSISTIVE_LABEL,
+    recentTag: RECENT_TAG_LABEL,
+    recentAssistive: RECENT_ASSISTIVE_LABEL
   };
+
+  /**
+   * KAN-19: true for an active product created within the last calendar month (created 10 Nov 09:00 → true until
+   * 10 Dec 09:00, browser clock). Inactive, no record yet, or CreatedDate missing/invalid → false: no tag, no error.
+   */
+  get isRecentlyAdded() {
+    if (!this.product || this.isInactive) return false;
+    const created = getFieldValue(this.product, CREATED_DATE_FIELD);
+    if (!created) return false;
+    const createdAt = new Date(created);
+    if (Number.isNaN(createdAt.getTime())) return false;
+    // One calendar month back, clamped to the last day of a shorter month (31 Mar → 28/29 Feb, not 3 Mar).
+    const cutoff = new Date();
+    const day = cutoff.getDate();
+    cutoff.setDate(1);
+    cutoff.setMonth(cutoff.getMonth() - 1);
+    const lastDay = new Date(
+      cutoff.getFullYear(),
+      cutoff.getMonth() + 1,
+      0
+    ).getDate();
+    cutoff.setDate(Math.min(day, lastDay));
+    return createdAt >= cutoff;
+  }
+
+  /** KAN-19: the pill moves to the right of the discount badge when both are shown (same corner). */
+  get recentTagClass() {
+    return this.showDiscount
+      ? "product-tag product-tag_recent product-tag_recent-beside-badge"
+      : "product-tag product-tag_recent";
+  }
 
   /**
    * KAN-15: Discount__c as a whole number above 0, else null. Blank, 0, negative, or the field missing from the
@@ -205,27 +239,6 @@ export default class ProductImageHero extends NavigationMixin(
       "{0}",
       String(this.discountPercent)
     );
-  }
-
-  /** KAN-13: the App Builder value as a positive whole number of days; anything else falls back to 30. */
-  get recentWindowDays() {
-    const days = Number(this.recentDays);
-    return Number.isFinite(days) && days >= 1
-      ? Math.floor(days)
-      : DEFAULT_RECENT_DAYS;
-  }
-
-  /**
-   * KAN-13: true when the product is active and CreatedDate is within the window. Inactive wins (only the INACTIVE
-   * ribbon shows). CreatedDate missing from the record (optional field) or unparsable → no ribbon, no error.
-   */
-  get isRecentlyLaunched() {
-    if (!this.product || this.isInactive) return false;
-    const created = Date.parse(getFieldValue(this.product, CREATED_DATE_FIELD));
-    if (Number.isNaN(created)) return false;
-    const age = Date.now() - created;
-    // No lower bound: a browser clock behind the server must not hide a product created moments ago.
-    return age <= this.recentWindowDays * DAY_MS;
   }
 
   /**
@@ -260,22 +273,17 @@ export default class ProductImageHero extends NavigationMixin(
   }
 
   /**
-   * Text of the always-rendered status live region: Inactive (KAN-11) or Recently Launched (KAN-13), plus the
-   * discount (KAN-15) so a change after Edit/Save is announced.
+   * Text of the always-rendered status live region: Inactive (KAN-11), otherwise the discount (KAN-15) and Recently
+   * Added (KAN-19), so a change after Edit/Save is announced.
    */
   get inactiveAssistiveText() {
     if (this.isInactive) return this.labels.inactiveAssistive;
-    const parts = [];
-    if (this.isRecentlyLaunched) {
-      parts.push(
-        this.labels.recentAssistive.replace(
-          "{0}",
-          String(this.recentWindowDays)
-        )
-      );
-    }
-    if (this.showDiscount) parts.push(this.discountAssistiveText);
-    return parts.join(" ");
+    return [
+      this.showDiscount ? this.discountAssistiveText : "",
+      this.isRecentlyAdded ? this.labels.recentAssistive : ""
+    ]
+      .filter(Boolean)
+      .join(" ");
   }
 
   get imageFrameClass() {

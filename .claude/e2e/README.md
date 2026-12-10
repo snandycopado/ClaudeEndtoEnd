@@ -24,6 +24,7 @@ like a user, and verifies each feature in the UI **and** in the data (SOQL).
 │       └── product-detail-fields.e2e.js   TC-18 … TC-20 (KAN-10, serial)
 │       ├── product-inactive-banner.e2e.js TC-21 … TC-24 (KAN-11, serial; runs 21, 24, 22, 23)
 │       └── product-title-band.e2e.js      TC-39 … TC-41 (KAN-16, serial)
+│       └── product-recently-added.e2e.js  TC-46 … TC-49 (KAN-19, serial)
 ├── .auth/                     session state (git-ignored — live session)
 └── results/                   report/, artifacts/, results.json (git-ignored)
 ```
@@ -69,6 +70,10 @@ like a user, and verifies each feature in the UI **and** in the data (SOQL).
 | TC-39 | New active product → open it                                                        | Name band at the bottom of the image frame, below the placeholder; Name and IsActive true (KAN-16)                  |
 | TC-40 | Hero **Edit** → 120-character name → Save                                           | Band updates without reload, one line, truncated, title = full name; Name updated (KAN-16)                          |
 | TC-41 | Hero **Edit** → uncheck Active → Save                                               | INACTIVE ribbon shows, band still visible and not greyed; IsActive false (KAN-16)                                   |
+| TC-46 | New active product → open it                                                        | "Recently Added" tag in the image frame, live region text; IsActive true, CreatedDate TODAY (KAN-19)                |
+| TC-47 | Open an active product created more than 31 days ago (skips if none)                | No recent tag (KAN-19)                                                                                              |
+| TC-48 | Hero **Edit** → Discount 10 → Save                                                  | Badge and tag both visible, `beside-badge` class, no overlap; Discount__c 10 (KAN-19)                               |
+| TC-49 | Hero **Edit** → uncheck Active → Save                                               | INACTIVE ribbon, no recent tag; IsActive false (KAN-19)                                                             |
 | TC-09 | New Account record type list; create **United States** account and start onboarding | Country record types offered, Customer not; US template keys (KAN-2)                                                |
 
 ## Test data

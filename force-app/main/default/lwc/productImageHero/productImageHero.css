@@ -64,30 +64,6 @@
   pointer-events: none;
 }
 
-/* KAN-13: recently launched product — green diagonal ribbon. Image not greyed.
-   KAN-14: top-left, the same corner and angle as INACTIVE (the two never show together). Wider band set further in
-   so the longer text is not cut off by the corner. */
-.recent-ribbon {
-  position: absolute;
-  /* Ribbon geometry: no SLDS hook matches the -4rem offset or the 15rem band width. -4rem centres the band on the
-     corner diagonal so neither end of the text is clipped. */
-  top: var(--slds-g-spacing-7, 2.5rem);
-  left: -4rem;
-  z-index: 1;
-  width: 15rem;
-  padding: var(--slds-g-spacing-1, 0.25rem) 0;
-  transform: rotate(-45deg);
-  text-align: center;
-  text-transform: uppercase;
-  font-size: var(--slds-g-font-scale-neg-1, 0.75rem);
-  font-weight: var(--slds-g-font-weight-bold, 700);
-  letter-spacing: 0.05em;
-  color: var(--slds-g-color-neutral-base-100, #ffffff);
-  background: var(--slds-g-color-success-base-50, #2e844a);
-  box-shadow: var(--slds-g-shadow-2, 0 2px 4px rgba(0, 0, 0, 0.2));
-  pointer-events: none;
-}
-
 .image-frame_inactive .product-image {
   filter: grayscale(100%);
   opacity: 0.55;
@@ -119,8 +95,24 @@
   background: var(--slds-g-color-neutral-base-90, #e5e5e5);
 }
 
-/* KAN-15: discount badge, round, in the top-left corner triangle above the ribbon band (shown for active products
-   only, so it sits next to the RECENTLY LAUNCHED band, never the INACTIVE one). */
+/* KAN-19: Recently Added pill, top-left (mirror of the AI / Traditional tag). Hidden on inactive products, so it never
+   meets the INACTIVE ribbon. */
+.product-tag_recent {
+  right: auto;
+  left: var(--slds-g-spacing-3, 0.75rem);
+  color: var(--slds-g-color-neutral-base-100, #ffffff);
+  background: var(--slds-g-color-success-base-50, #2e844a);
+}
+
+/* KAN-19: next to the discount badge (2.75rem circle at 0.25rem), vertically centred on it. Offsets: badge left
+   (0.25rem) + width (2.75rem) + gap (0.5rem); top centres the ~1.5rem pill on the badge. No SLDS hook matches them. */
+.product-tag_recent-beside-badge {
+  top: 0.875rem;
+  left: var(--slds-g-spacing-9, 3.5rem);
+}
+
+/* KAN-15: discount badge, round, in the top-left corner triangle (shown for active products only, so never with the
+   INACTIVE ribbon). */
 .discount-badge {
   position: absolute;
   top: var(--slds-g-spacing-1, 0.25rem);

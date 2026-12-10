@@ -51,7 +51,7 @@ description: Turn a user story (e.g. "Implement ONB-012") into a design document
    Show the Confluence page as a **clickable link on its own line** right above the buttons
    (`[<KEY>: <title>](https://suman-nandy.atlassian.net/wiki/pages/viewpage.action?pageId=<id>)`) and repeat the URL in
    the question text, so the user can open the document for review while the dialog is open. Do not ask about E2E
-   tests here (that comes after the story PR). On "Need improvement", get the text, update the Confluence page and ask
+   tests here (that comes after verification). On "Need improvement", get the text, update the Confluence page and ask
    again, with the link again. Do not create the branch or edit any metadata until the user
    clicks Approve.
 6. After approval, update the Confluence page: the Approval section (who/when) and Status Approved. Then read it again
