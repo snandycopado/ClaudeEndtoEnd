@@ -9,5 +9,5 @@
 | Jira            | https://suman-nandy.atlassian.net/browse/KAN-18                             |
 | Module          | product-catalog                                                             |
 | Branch          | feature/KAN-18-remove-recent-ribbon                                         |
-| PR              | —                                                                           |
-| Status          | Deployed (deploy job 0Afbm00000rxjH7CAI)                                    |
+| PR              | https://github.com/snandycopado/ClaudeEndtoEnd/pull/24 (merged)             |
+| Status          | Verified and merged (deploy job 0Afbm00000rxjH7CAI)                         |
