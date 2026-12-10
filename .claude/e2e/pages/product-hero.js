@@ -39,6 +39,12 @@ class ProductHero {
       'span[data-id="inactive-assistive"][role="status"]'
     );
   }
+  recentTag() {
+    return this.frame().locator('[data-id="recent-tag"]');
+  }
+  discountBadge() {
+    return this.frame().locator('[data-id="discount-badge"]');
+  }
   family() {
     return this.details().locator('dd[data-field="Family"]');
   }

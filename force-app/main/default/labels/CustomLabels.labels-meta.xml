@@ -46,16 +46,16 @@
         <language>en_US</language>
         <protected>false</protected>
         <shortDescription
-    >Product recently launched (screen reader)</shortDescription>
-        <value>This product was launched in the last {0} days.</value>
+    >Product recently added (screen reader)</shortDescription>
+        <value>This product was added in the last month.</value>
     </labels>
     <labels>
         <fullName>Product_Recent_Banner</fullName>
         <categories>Product_Catalog</categories>
         <language>en_US</language>
         <protected>false</protected>
-        <shortDescription>Product recently launched ribbon</shortDescription>
-        <value>Recently Launched</value>
+        <shortDescription>Product recently added tag</shortDescription>
+        <value>Recently Added</value>
     </labels>
     <labels>
         <fullName>Product_Traditional_Tag</fullName>

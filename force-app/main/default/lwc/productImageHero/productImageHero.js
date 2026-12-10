@@ -23,6 +23,9 @@ import TRADITIONAL_TAG_LABEL from "@salesforce/label/c.Product_Traditional_Tag";
 import DISCOUNT_FIELD from "@salesforce/schema/Product2.Discount__c";
 import DISCOUNT_BADGE_LABEL from "@salesforce/label/c.Product_Discount_Badge";
 import DISCOUNT_ASSISTIVE_LABEL from "@salesforce/label/c.Product_Discount_Assistive";
+import CREATED_DATE_FIELD from "@salesforce/schema/Product2.CreatedDate";
+import RECENT_TAG_LABEL from "@salesforce/label/c.Product_Recent_Banner";
+import RECENT_ASSISTIVE_LABEL from "@salesforce/label/c.Product_Recent_Assistive";
 
 const EMPTY_VALUE = "—";
 // KAN-10: labelled rows under the price, in this order.
@@ -48,6 +51,8 @@ function reduceError(error) {
  * KAN-13/KAN-14/KAN-17: "RECENTLY LAUNCHED" ribbon; removed by KAN-18 (its App Builder property stays, unused).
  * KAN-15: active products with Discount__c above 0 get a round "10% / OFF" badge in the top-left corner triangle.
  * KAN-16: the product name in a dark band along the bottom of the image frame (reuses the `name` getter).
+ * KAN-19: active products created within the last calendar month get a green "Recently Added" pill in the top-left
+ * corner (next to the discount badge when there is one).
  */
 export default class ProductImageHero extends NavigationMixin(
   LightningElement
@@ -57,6 +62,7 @@ export default class ProductImageHero extends NavigationMixin(
   /**
    * KAN-18: no effect. Was the Recently Launched window (KAN-13); Salesforce won't remove an App Builder property
    * while the component is on a Lightning page, so the public property stays to match js-meta.xml.
+   * KAN-19 does not use it either: its window is one calendar month, not a number of days.
    */
   @api recentDays = 30;
 
@@ -102,7 +108,8 @@ export default class ProductImageHero extends NavigationMixin(
       IMAGE_FIELD,
       IS_ACTIVE_FIELD,
       AI_PRODUCT_FIELD,
-      DISCOUNT_FIELD
+      DISCOUNT_FIELD,
+      CREATED_DATE_FIELD
     ]
   })
   wiredProduct({ data, error }) {
@@ -174,8 +181,41 @@ export default class ProductImageHero extends NavigationMixin(
     aiTag: AI_TAG_LABEL,
     traditionalTag: TRADITIONAL_TAG_LABEL,
     discountBadge: DISCOUNT_BADGE_LABEL,
-    discountAssistive: DISCOUNT_ASSISTIVE_LABEL
+    discountAssistive: DISCOUNT_ASSISTIVE_LABEL,
+    recentTag: RECENT_TAG_LABEL,
+    recentAssistive: RECENT_ASSISTIVE_LABEL
   };
+
+  /**
+   * KAN-19: true for an active product created within the last calendar month (created 10 Nov 09:00 → true until
+   * 10 Dec 09:00, browser clock). Inactive, no record yet, or CreatedDate missing/invalid → false: no tag, no error.
+   */
+  get isRecentlyAdded() {
+    if (!this.product || this.isInactive) return false;
+    const created = getFieldValue(this.product, CREATED_DATE_FIELD);
+    if (!created) return false;
+    const createdAt = new Date(created);
+    if (Number.isNaN(createdAt.getTime())) return false;
+    // One calendar month back, clamped to the last day of a shorter month (31 Mar → 28/29 Feb, not 3 Mar).
+    const cutoff = new Date();
+    const day = cutoff.getDate();
+    cutoff.setDate(1);
+    cutoff.setMonth(cutoff.getMonth() - 1);
+    const lastDay = new Date(
+      cutoff.getFullYear(),
+      cutoff.getMonth() + 1,
+      0
+    ).getDate();
+    cutoff.setDate(Math.min(day, lastDay));
+    return createdAt >= cutoff;
+  }
+
+  /** KAN-19: the pill moves to the right of the discount badge when both are shown (same corner). */
+  get recentTagClass() {
+    return this.showDiscount
+      ? "product-tag product-tag_recent product-tag_recent-beside-badge"
+      : "product-tag product-tag_recent";
+  }
 
   /**
    * KAN-15: Discount__c as a whole number above 0, else null. Blank, 0, negative, or the field missing from the
@@ -233,12 +273,17 @@ export default class ProductImageHero extends NavigationMixin(
   }
 
   /**
-   * Text of the always-rendered status live region: Inactive (KAN-11), otherwise the discount (KAN-15), so a change
-   * after Edit/Save is announced.
+   * Text of the always-rendered status live region: Inactive (KAN-11), otherwise the discount (KAN-15) and Recently
+   * Added (KAN-19), so a change after Edit/Save is announced.
    */
   get inactiveAssistiveText() {
     if (this.isInactive) return this.labels.inactiveAssistive;
-    return this.showDiscount ? this.discountAssistiveText : "";
+    return [
+      this.showDiscount ? this.discountAssistiveText : "",
+      this.isRecentlyAdded ? this.labels.recentAssistive : ""
+    ]
+      .filter(Boolean)
+      .join(" ");
   }
 
   get imageFrameClass() {
