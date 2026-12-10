@@ -9,5 +9,5 @@
 | Jira            | https://suman-nandy.atlassian.net/browse/KAN-19                             |
 | Module          | product-catalog                                                             |
 | Branch          | feature/KAN-19-recently-added-tag                                           |
-| PR              | —                                                                           |
-| Status          | Deployed to esm-dev (job 0Afbm00000rxIYhCAM)                                |
+| PR              | https://github.com/snandycopado/ClaudeEndtoEnd/pull/25 (merged)             |
+| Status          | Verified and merged (deploy job 0Afbm00000rxIYhCAM)                         |
