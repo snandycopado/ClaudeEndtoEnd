@@ -36,16 +36,6 @@
                   {labels.inactiveBanner}
                 </div>
               </template>
-              <!-- KAN-14: top-left, same corner as the INACTIVE ribbon; never rendered together (isRecentlyLaunched excludes inactive). -->
-              <template lwc:if={isRecentlyLaunched}>
-                <div
-                  class="recent-ribbon"
-                  aria-hidden="true"
-                  data-id="recent-ribbon"
-                >
-                  {labels.recentBanner}
-                </div>
-              </template>
               <template lwc:if={aiTag}>
                 <span class={aiTag.className} data-id="ai-tag">
                   <template lwc:if={aiTag.isAi}>
@@ -61,7 +51,7 @@
                   {aiTag.label}
                 </span>
               </template>
-              <!-- KAN-15: discount badge in the top-left corner triangle, above the ribbon band. -->
+              <!-- KAN-15: discount badge in the top-left corner triangle (active products only, so never with INACTIVE). -->
               <template lwc:if={showDiscount}>
                 <!-- Screen readers get the discount from the status live region above (announced on change). -->
                 <div class="discount-badge" data-id="discount-badge">
