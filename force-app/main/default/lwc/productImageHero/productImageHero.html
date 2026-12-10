@@ -63,6 +63,16 @@
                   >
                 </div>
               </template>
+              <!-- KAN-19: Recently Added pill, top-left (beside the discount badge when both show). Screen readers get
+                   the text from the status live region above. -->
+              <template lwc:if={isRecentlyAdded}>
+                <span
+                  class={recentTagClass}
+                  data-id="recent-tag"
+                  aria-hidden="true"
+                  >{labels.recentTag}</span
+                >
+              </template>
               <template lwc:if={hasImages}>
                 <img
                   class="product-image"
