@@ -9,5 +9,5 @@
 | Jira            | https://suman-nandy.atlassian.net/browse/KAN-17                             |
 | Module          | product-catalog                                                             |
 | Branch          | feature/KAN-17-recent-ribbon-color                                          |
-| PR              | —                                                                           |
-| Status          | Deployed to esm-dev (job 0Afbm00000rE7G1CAK)                                |
+| PR              | https://github.com/snandycopado/ClaudeEndtoEnd/pull/23 (merged)             |
+| Status          | Verified and merged (deploy job 0Afbm00000rE7G1CAK)                         |
