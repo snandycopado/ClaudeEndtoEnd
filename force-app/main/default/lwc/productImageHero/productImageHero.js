@@ -50,8 +50,8 @@ function reduceError(error) {
  * Product Code, Product Family and description on the right. Refreshes the gallery when Product_Image_Version_Id__c changes (a new upload).
  * KAN-11: inactive products (IsActive = false) get an "INACTIVE" ribbon over the image frame and a greyed-out image.
  * KAN-12: an "AI Enabled" / "Traditional Product" tag (AI_Product__c) in the top-right corner of the image frame.
- * KAN-13: active products created within `recentDays` days get a green "RECENTLY LAUNCHED" ribbon; KAN-14:
- *   top-left, the same corner as INACTIVE (never both).
+ * KAN-13: active products created within `recentDays` days get a "RECENTLY LAUNCHED" ribbon; KAN-14:
+ *   top-left, the same corner as INACTIVE (never both); KAN-17: red instead of green.
  * KAN-15: active products with Discount__c above 0 get a round "10% / OFF" badge in the top-left corner triangle.
  * KAN-16: the product name in a dark band along the bottom of the image frame (reuses the `name` getter).
  */
