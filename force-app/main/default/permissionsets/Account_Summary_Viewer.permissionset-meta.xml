@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<PermissionSet xmlns="http://soap.sforce.com/2006/04/metadata">
+    <classAccesses>
+        <apexClass>AccountSummaryController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
+    <description
+  >Lets users load the Account Summary Dashboard on the Account record page. Grants the Apex class only; read access to Opportunity, Case, Contact, Task and Event comes from the user's profile or other permission sets.</description>
+    <hasActivationRequired>false</hasActivationRequired>
+    <label>Account Summary Viewer</label>
+</PermissionSet>

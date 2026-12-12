@@ -1,0 +1,253 @@
+<template>
+  <lightning-card title="Account Summary" icon-name="standard:account">
+    <lightning-button-icon
+      slot="actions"
+      icon-name="utility:refresh"
+      alternative-text="Refresh account summary"
+      title="Refresh"
+      onclick={handleRefresh}
+    ></lightning-button-icon>
+
+    <div class="slds-var-p-horizontal_medium">
+      <template lwc:if={isLoading}>
+        <div class="slds-is-relative slds-var-p-around_large">
+          <lightning-spinner
+            alternative-text="Loading account summary"
+            size="small"
+          ></lightning-spinner>
+        </div>
+      </template>
+
+      <template lwc:elseif={error}>
+        <div
+          class="slds-text-color_error slds-var-p-vertical_small"
+          role="alert"
+        >
+          {error}
+        </div>
+      </template>
+
+      <template lwc:elseif={hasSummary}>
+        <div class="slds-grid slds-wrap slds-gutters_small">
+          <!-- Open opportunities -->
+          <div
+            class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-var-m-bottom_small"
+          >
+            <div class="tile">
+              <a
+                href="#"
+                class="slds-text-title_bold"
+                data-relationship="Opportunities"
+                onclick={handleOpenRelated}
+                >Open Opportunities</a
+              >
+              <p class="metric">
+                <lightning-formatted-number
+                  value={openOpportunityCount}
+                ></lightning-formatted-number>
+              </p>
+              <p class="slds-text-body_small slds-text-color_weak">
+                <lightning-formatted-number
+                  value={openOpportunityAmount}
+                  format-style="currency"
+                  maximum-fraction-digits="0"
+                ></lightning-formatted-number>
+                total value
+              </p>
+            </div>
+          </div>
+
+          <!-- Open cases -->
+          <div
+            class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-var-m-bottom_small"
+          >
+            <div class="tile">
+              <a
+                href="#"
+                class="slds-text-title_bold"
+                data-relationship="Cases"
+                onclick={handleOpenRelated}
+                >Open Cases</a
+              >
+              <p class="metric">
+                <lightning-formatted-number
+                  value={openCaseCount}
+                ></lightning-formatted-number>
+              </p>
+              <p class="slds-text-body_small slds-text-color_weak">
+                <template lwc:if={hasEscalatedCases}>
+                  <lightning-icon
+                    icon-name="utility:warning"
+                    size="xx-small"
+                    alternative-text="Warning"
+                    class="slds-var-m-right_xx-small"
+                  ></lightning-icon>
+                  {escalatedCaseLabel}
+                </template>
+                <template lwc:else>None escalated</template>
+              </p>
+            </div>
+          </div>
+
+          <!-- Last communication -->
+          <div
+            class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-var-m-bottom_small"
+          >
+            <div class="tile">
+              <p class="slds-text-title_bold">Last Communication</p>
+              <template lwc:if={lastCommunication}>
+                <p class="slds-var-m-top_xx-small">
+                  <lightning-icon
+                    icon-name={lastCommunication.iconName}
+                    size="x-small"
+                    alternative-text={lastCommunication.typeLabel}
+                    class="slds-var-m-right_x-small"
+                  ></lightning-icon>
+                  <a
+                    href="#"
+                    data-id={lastCommunication.id}
+                    title={lastCommunication.linkTitle}
+                    onclick={handleOpenRecord}
+                    >{lastCommunication.subject}</a
+                  >
+                </p>
+                <p class="slds-text-body_small">
+                  {lastCommunication.typeLabel} ·
+                  <strong>{lastCommunication.dayLabel}</strong>
+                  (<lightning-formatted-date-time
+                    value={lastCommunication.occurredAt}
+                    year="numeric"
+                    month="short"
+                    day="2-digit"
+                  ></lightning-formatted-date-time
+                  >)
+                </p>
+                <template lwc:if={lastCommunication.who}>
+                  <p class="slds-text-body_small slds-text-color_weak">
+                    {lastCommunication.who}
+                  </p>
+                </template>
+              </template>
+              <template lwc:else>
+                <p class="slds-text-body_small slds-text-color_weak">
+                  No communication logged
+                </p>
+              </template>
+            </div>
+          </div>
+
+          <!-- Contacts -->
+          <div
+            class="slds-col slds-size_1-of-1 slds-medium-size_1-of-3 slds-var-m-bottom_small"
+          >
+            <div class="tile">
+              <a
+                href="#"
+                class="slds-text-title_bold"
+                data-relationship="Contacts"
+                onclick={handleOpenRelated}
+                >Contacts</a
+              >
+              <p class="metric">
+                <lightning-formatted-number
+                  value={contactCount}
+                ></lightning-formatted-number>
+              </p>
+            </div>
+          </div>
+
+          <!-- Next activity -->
+          <div
+            class="slds-col slds-size_1-of-1 slds-medium-size_2-of-3 slds-var-m-bottom_small"
+          >
+            <div class="tile">
+              <p class="slds-text-title_bold">Next Activity</p>
+              <template lwc:if={nextActivity}>
+                <p class="slds-var-m-top_xx-small">
+                  <lightning-icon
+                    icon-name={nextActivity.iconName}
+                    size="x-small"
+                    alternative-text={nextActivity.typeLabel}
+                    class="slds-var-m-right_x-small"
+                  ></lightning-icon>
+                  <a
+                    href="#"
+                    data-id={nextActivity.id}
+                    title={nextActivity.linkTitle}
+                    onclick={handleOpenRecord}
+                    >{nextActivity.subject}</a
+                  >
+                </p>
+                <p class="slds-text-body_small">
+                  {nextActivity.typeLabel} ·
+                  <strong>{nextActivity.dayLabel}</strong>
+                  (<template lwc:if={nextActivity.dateOnly}
+                    ><lightning-formatted-date-time
+                      value={nextActivity.occurredAt}
+                      year="numeric"
+                      month="short"
+                      day="2-digit"
+                    ></lightning-formatted-date-time></template
+                  ><template lwc:else
+                    ><lightning-formatted-date-time
+                      value={nextActivity.occurredAt}
+                      year="numeric"
+                      month="short"
+                      day="2-digit"
+                      hour="2-digit"
+                      minute="2-digit"
+                    ></lightning-formatted-date-time></template
+                  >)
+                </p>
+              </template>
+              <template lwc:else>
+                <p class="slds-text-body_small slds-text-color_weak">
+                  Nothing scheduled
+                </p>
+              </template>
+            </div>
+          </div>
+        </div>
+
+        <!-- Top open deals -->
+        <template lwc:if={hasDeals}>
+          <h3 class="slds-text-title_bold slds-var-m-top_small">
+            Top Open Opportunities
+          </h3>
+          <ul class="slds-has-dividers_top-space">
+            <template for:each={deals} for:item="deal">
+              <li key={deal.id} class="slds-item deal-row">
+                <div class="slds-grid slds-grid_align-spread slds-wrap">
+                  <a
+                    href="#"
+                    data-id={deal.id}
+                    title={deal.linkTitle}
+                    onclick={handleOpenRecord}
+                    >{deal.name}</a
+                  >
+                  <template lwc:if={deal.hasAmount}>
+                    <lightning-formatted-number
+                      value={deal.amount}
+                      format-style="currency"
+                      maximum-fraction-digits="0"
+                    ></lightning-formatted-number>
+                  </template>
+                </div>
+                <p class="slds-text-body_small slds-text-color_weak">
+                  {deal.stageName} · closes
+                  <lightning-formatted-date-time
+                    value={deal.closeDate}
+                    time-zone="UTC"
+                    year="numeric"
+                    month="short"
+                    day="2-digit"
+                  ></lightning-formatted-date-time>
+                </p>
+              </li>
+            </template>
+          </ul>
+        </template>
+      </template>
+    </div>
+  </lightning-card>
+</template>
